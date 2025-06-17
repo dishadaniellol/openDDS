@@ -1,0 +1,10 @@
+module StudentSystem{
+
+  @topic
+  struct Student {
+    string name;
+    long roll_number;
+    string department;
+    float gpa;
+  };
+};

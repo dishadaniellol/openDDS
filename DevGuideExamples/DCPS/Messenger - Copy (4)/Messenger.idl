@@ -1,0 +1,19 @@
+module Messenger{
+  struct Message {
+    long reg_no;
+    string name;
+    string college;
+    string course;
+    string year;
+  };
+
+  typedef sequence<Message> MessageSeq;
+
+  interface MessageDataReader : DDS::DataReader {
+    MessageSeq read();
+  };
+
+  interface MessageDataWriter : DDS::DataWriter {
+    void write(in Message data);
+  };
+};

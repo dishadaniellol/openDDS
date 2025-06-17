@@ -1,0 +1,13 @@
+project(DDS*PubSub) : dcpsexe, dcps_test, dcps_cm, dcps_tcp {
+  exename = pubsub
+  requires += persistence_profile
+
+  Idl_Files {
+  }
+
+  Source_Files {
+    pubsub.cpp
+    Writer.cpp
+    DataReaderListener.cpp
+  }
+}

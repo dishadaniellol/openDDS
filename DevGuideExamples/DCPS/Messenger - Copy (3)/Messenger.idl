@@ -1,0 +1,11 @@
+module Messenger{
+  struct Student {
+    long id;
+    string name;
+    float gpa;
+  };
+
+  typedef sequence<Student> StudentSeq;
+
+  #pragma keylist Student id
+};

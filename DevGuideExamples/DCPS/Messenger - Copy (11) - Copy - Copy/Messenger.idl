@@ -1,0 +1,14 @@
+module Messenger{
+  @topic
+  struct ResourceRequest {
+    @key string uuid;
+    string node_name;
+  };
+
+  @topic
+  struct ResourceResponse {
+    @key string uuid;
+    long resource_id;
+    string logical_role_desc;
+  };
+};

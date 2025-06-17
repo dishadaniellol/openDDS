@@ -1,0 +1,12 @@
+module Messenger{
+
+  @topic
+  struct Message {
+    string student_name;
+    string college_name;
+    string course;
+    long study_year;
+    @key long reg_number;
+  };
+
+};

@@ -1,0 +1,43 @@
+module Messenger{
+  // For Resource_Registry operation
+  @topic
+  struct ResourceRegistry {
+    @key string request_topic;
+  };
+
+// For requestResourceId operation
+@topic
+struct ResourceRequest {
+  @key string uuid;
+  string node_name;
+};
+
+// For supplyResourceId operation
+@topic
+struct ResourceResponse {
+  @key string uuid;
+  long resource_id;
+  string logical_role_desc;
+};
+
+// For unmapDescriptor operation
+@topic
+struct UnmapDescriptor {
+  @key string uuid;
+  string logical_role_desc;
+};
+
+// For Registered_Resource operation
+@topic
+struct RegisteredResource {
+  @key string uuid;
+  long resource_id;
+  string logical_role_desc;
+};
+
+// For resetResource operation
+@topic
+struct ResetResource {
+  @key string uuid;
+};
+};

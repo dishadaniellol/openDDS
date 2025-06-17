@@ -1,0 +1,55 @@
+eval '(exit $?0)' && eval 'exec perl -S $0 ${1+"$@"}'
+    & eval 'exec perl -S $0 $argv:q'
+    if 0;
+
+use Env (DDS_ROOT);
+use lib "$DDS_ROOT/bin";
+use Env (ACE_ROOT);
+use lib "$ACE_ROOT/bin";
+use PerlDDS::Run_Test;
+use strict;
+
+my $test = new PerlDDS::TestFramework();
+$test->{dcps_debug_level} = 0;
+$test->{dcps_transport_debug_level} = 0;
+
+# Explicit InfoRepo startup
+my $info_repo_pid = $test->setup_discovery(
+    "-ORBListenEndpoints iiop://127.0.0.1:12345 " .
+    "-o repo.ior -DCPSPendingTimeout 3"
+);
+
+# Launch components with proper delays
+print "Launching GVA Registry Service (Subscriber)...\n";
+system("subscriber 0");
+sleep(3);
+
+print "Launching GVA Resource (Publisher)...\n";
+system("publisher 1");
+sleep(3);
+
+print "Launching GVA Registry Service (Publisher)...\n";
+system("publisher 0");
+sleep(3);
+
+print "Launching GVA Resource (Subscriber)...\n";
+system("subscriber 1");
+sleep(3);
+
+# Wait for completion
+sleep(20);
+
+# Improved InfoRepo shutdown
+if ($info_repo_pid) {
+    print "Shutting down DCPSInfoRepo (PID: $info_repo_pid)...\n";
+    kill('TERM', $info_repo_pid);
+    sleep(2);
+    
+    # Verify shutdown
+    if (kill(0, $info_repo_pid)) {
+        print "Force killing DCPSInfoRepo...\n";
+        kill('KILL', $info_repo_pid);
+    }
+}
+
+exit 0;
